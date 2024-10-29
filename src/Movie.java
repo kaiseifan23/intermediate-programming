@@ -18,23 +18,15 @@ class Movie {
      */
     String getMovieNameForURL() {
         // FILL IN CODE HERE
-        movieNameForUrl = movieName.replaceAll(" ", "%20");
+        return movieName;
+    } 
 
-        return movieNameForUrl;
-    }
     /* If the movie doesn't have an extension, you cannot view it in VSCode correctly. 
     This method should add a ".jpg" or ".png" extension to the movie name to make it clear this is a picture.
     Also, remove spaces since spaces in filenames are ANNOYING. maybe replace with underscores?
     */
     String getMovieFilename() {
         // FILL IN CODE HERE
-        movieScreenshotFilename = movieName;
-        if(!movieScreenshotFilename.contains("jpg") || !movieScreenshotFilename.contains("png")){
-            movieScreenshotFilename = movieName + ".jpg";
-            movieScreenshotFilename = movieScreenshotFilename.replaceAll(" ", "_");
-        }
-        return movieScreenshotFilename;
-    }
+        return movieName;
+    } 
 }
-
-

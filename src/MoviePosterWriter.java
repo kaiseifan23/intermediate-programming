@@ -70,7 +70,5 @@ public class MoviePosterWriter implements RestApiWriterInterface {
             }
         };
     }
-    public String getMovieYear(){
-        return movieYear;
-    }
+
 }
