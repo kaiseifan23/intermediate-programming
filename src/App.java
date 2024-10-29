@@ -25,7 +25,6 @@ class App {
             mpw.setMovieString(movie.getMovieNameForURL());
             mpw.write(movie.getMovieFilename());
             String year = mpw.getMovieYear();
-
             System.out.println("The year that the movie " + movieForArrayList + " was created is " + year + "!");
             System.out.println("The file that has the screenshot of your movie is " + movie.getMovieFilename());
             System.out.println("Would you like to see any other movies: Enter 'y' if yes or 'n' if no");
