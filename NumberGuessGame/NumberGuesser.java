@@ -1,8 +1,10 @@
+import java.util.ArrayList;
 import java.util.Random;
 import java.util.Scanner;
 
 public class NumberGuesser {
     Scanner scanner = new Scanner(System.in);
+    ArrayList <Integer> pastGuesses = new ArrayList<>();
     //first user inputs
     public NumberGuesser() {
         int attempts = 0;
@@ -25,6 +27,11 @@ public class NumberGuesser {
         while (guess != target) {
             System.out.print("Enter your guess: ");
             guess = getUserInt();
+            if (pastGuesses.contains(guess)){
+                System.out.println("You already guessed that number!");
+            } else {
+                pastGuesses.add(guess);
+            }
             attempts++;
             if (guess < target) {
                 System.out.println("Too low! Try again.");

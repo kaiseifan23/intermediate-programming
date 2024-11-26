@@ -10,8 +10,9 @@ import java.util.Scanner;
 public class WordGuesser extends JFrame {
     //creating an arraylist so I can add all of the words from a .txt file
     ArrayList<String> wordsArray = new ArrayList<>();
+    ArrayList<String> pastGuesses = new ArrayList<>();
     //getting the file
-    File wordsFile = new File("/Users/kaiseifan/IdeaProjects/Practice/NumberGuessGame/out/production/NumberGuessGame/valid-wordle-words.txt");
+    File wordsFile = new File("/Users/kaiseifan/intermediate-programming/NumberGuessGame/out/production/NumberGuessGame/valid-wordle-words.txt");
     Random random = new Random();
     int range;
     int attempts = 6;
@@ -44,6 +45,7 @@ public class WordGuesser extends JFrame {
         String word = wordsArray.get(index);
         //creating a sequence of _ to represent the start of hangman that can be changed
         StringBuilder currentState = new StringBuilder("_".repeat(word.length()));
+        System.out.println(word);
         System.out.println("Welcome to hangman, your word has " + word.length() + " characters!");
         Thread.sleep(1000);
         System.out.println("Please enter your first letter to guess:");
@@ -53,6 +55,11 @@ public class WordGuesser extends JFrame {
         while (attempts > 0 && currentState.toString().contains("_")) {
 
             String guess = getUserString();
+            if (pastGuesses.contains(guess)){
+                System.out.println("You already guessed that letter!");
+            } else {
+                pastGuesses.add(guess);
+            }
 
             if (word.contains(guess)) {
                 System.out.println("That is correct!");
