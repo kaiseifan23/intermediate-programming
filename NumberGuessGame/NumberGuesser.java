@@ -5,9 +5,9 @@ import java.util.Scanner;
 public class NumberGuesser {
     Scanner scanner = new Scanner(System.in);
     ArrayList <Integer> pastGuesses = new ArrayList<>();
+    int attempts = 0;
     //first user inputs
     public NumberGuesser() {
-        int attempts = 0;
         Random random = new Random();
         System.out.println("What is the lower bound for the range you want?");
         int lowerBound = getUserInt();
@@ -42,6 +42,7 @@ public class NumberGuesser {
             }
 
         }
+
 
     }       //recursive loop for getting user input
             public int getUserInt() {
