@@ -45,7 +45,6 @@ public class WordGuesser extends JFrame {
         String word = wordsArray.get(index);
         //creating a sequence of _ to represent the start of hangman that can be changed
         StringBuilder currentState = new StringBuilder("_".repeat(word.length()));
-        System.out.println(word);
         System.out.println("Welcome to hangman, your word has " + word.length() + " characters!");
         Thread.sleep(1000);
         System.out.println("Please enter your first letter to guess:");
@@ -83,6 +82,7 @@ public class WordGuesser extends JFrame {
                 Thread.sleep(2000);
                 if (attempts == 0){
                     System.out.println("YOU LOST!");
+                    System.out.println("The word was " + word + "!");
                     Thread.sleep(1000);
                     System.out.println("Maybe you can come back next time and try again!");
                     Thread.sleep(1000);

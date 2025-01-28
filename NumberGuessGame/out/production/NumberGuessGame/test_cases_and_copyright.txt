@@ -2,37 +2,3 @@
 
 Test Cases for NumberGuesser:
 
-What is the lower bound for the range you want?
-7
-What is the upper bound for the range you want?
-12
-Enter your guess: 9
-Too high! Try again.
-Enter your guess: 8
-Too high! Try again.
-Enter your guess: 7
-Correct! You guessed the number in 3 attempts.
-
-What is the lower bound for the range you want?
-2
-What is the upper bound for the range you want?
-1
-The upper bound must be greater than the lower bound. Please try again.
-Enter the upper bound of the range:
-5
-Enter your guess: 3
-Too low! Try again.
-Enter your guess: 4
-Correct! You guessed the number in 2 attempts.
-
-What is the lower bound for the range you want?
-kai
-Please enter an actual valid number.
-2
-What is the upper bound for the range you want?
-4
-Enter your guess: 3
-Correct! You guessed the number in 1 attempts.
-
-
-
