@@ -1,0 +1,25 @@
+Author: David Rukin and Kai Seifan
+Copyright 2025
+All rights reserved
+
+End User License Agreeement:
+The copying, use, distribution, or adaptation of this program are not permitted 
+without the express written permission of the copyright owner, Kai Seifan.
+Any unauthorized copying, use, or distribution of this file or any other constituent files is an 
+intellectual property violation and may be prosecuted to the fullest extent allowed by local, state, and
+federal laws.
+
+By using this program, you acknowledge the inherent risks involved with running an external program on
+your device, and accept responsibility for any damage to your device, or potential security risks and 
+their various possible outcomes. The copyright owner shall not be held liable for any harm committed by his
+intellectual property when run from the computer of another user.
+
+The modification of this or any other file produced by the author for the purposes of obscuring the original 
+author is unlawful and will be prosecuted to the fullest extent of the law.
+
+//Message
+
+David worked on the Game class logic while Kai worked on the JobMarket and we both collaborated on the Job
+and the subclasses, working majorly together for the entire duration--including image uploads The collaboration
+allowed us to effectively code, piggybacking off of one another's ideas and creating this end product of our 
+LifeGame. Thanks. 

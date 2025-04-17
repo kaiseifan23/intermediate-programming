@@ -1,4 +1,0 @@
-//Kai Seifan -- This is my own code
-
-Test Cases for NumberGuesser:
-

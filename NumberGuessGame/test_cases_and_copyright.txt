@@ -1,5 +1,0 @@
-//Kai Seifan -- This is my own code
-
-Test Cases for NumberGuesser:
-
-These are on the video on google classroom!
