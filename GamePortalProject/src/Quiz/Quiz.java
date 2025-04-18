@@ -20,13 +20,21 @@ public class Quiz implements GameWriteable {
                 // requires 1 to keep going
                 System.out.println("Which Fortnite Character Are You?");
                 System.out.println("You get to choose numbers 1-5 for every question. Enter '1' to play!");
-                int play = sc.nextInt();
-                if (play != 1) {
-                        System.out.println("Unidentifiable input. Please enter '1' to play");
-                        gameIntro();
+                while (true) {
+                        if (sc.hasNextInt()) {
+                                int play = sc.nextInt();
+                                if (play == 1) {
+                                        break;
+                                } else {
+                                        System.out.println("Unidentifiable input. Please enter '1' to play");
+                                }
+                        } else {
+                                sc.nextLine();
+                                System.out.println("Unidentifiable input. Please enter '1' to play");
+
+                        }
                 }
         }
-
         // returns the index that is the max
         // the tie breaker is the first Category that has the count is the "max" :/
         public static int getMostPopularCatIndex(Category[] counts) {

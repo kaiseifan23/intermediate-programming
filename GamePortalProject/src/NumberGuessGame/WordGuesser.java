@@ -22,7 +22,7 @@ public class WordGuesser extends JFrame {
     //creating an instance of the other class
     HangmanPanel hangmanPanel;
 
-    public WordGuesser(){
+    public WordGuesser() {
         //sets up the JFrame for later
         hangmanPanel = new HangmanPanel();
         setLayout(new BorderLayout());
@@ -55,8 +55,8 @@ public class WordGuesser extends JFrame {
         //running the game loop
         while (attempts > 0 && currentState.toString().contains("_")) {
 
-            String guess = getUserString();
-            if (pastGuesses.contains(guess)){
+            String guess = getUserLetter();
+            if (pastGuesses.contains(guess)) {
                 System.out.println("You already guessed that letter!");
             } else {
                 pastGuesses.add(guess);
@@ -82,7 +82,7 @@ public class WordGuesser extends JFrame {
                 System.out.println("The current status of your word is: " + currentState);
                 //pauses in between to give the user time to read the messages
                 Thread.sleep(2000);
-                if (attempts == 0){
+                if (attempts == 0) {
                     System.out.println("YOU LOST!");
                     System.out.println("The word was " + word + "!");
                     Thread.sleep(1000);
@@ -97,28 +97,29 @@ public class WordGuesser extends JFrame {
 
 
         }
-        if (!currentState.toString().contains("_")){
-        //gives the user the choice to play again
-        System.out.println("You have guessed the word!. The word was " + word + ". Enter p to play again or e to exit.");
-        String choice = getUserString();
-        if (choice.equals("p")){
-            playGame();
-        } else if (choice.equals("e")){
-            System.out.println("Thank you for playing!");
-            return;
+        if (!currentState.toString().contains("_")) {
+            //gives the user the choice to play again
+            System.out.println("You have guessed the word!. The word was " + word + ". Enter p to play again or e to exit.");
+            String choice = getUserLetter();
+            if (choice.equals("p")) {
+                playGame();
+            } else if (choice.equals("e")) {
+                System.out.println("Thank you for playing!");
+                return;
 
+            }
         }
     }
-    }
+
     //similar to the getUseInt method but for a String---recursive
-    public String getUserString() {
-        if (sc.hasNext()) {
-            return sc.nextLine();
+    public String getUserLetter() {
+        String input = sc.nextLine();
+        if (input.length() == 1) {
+            return input.toLowerCase();
         } else {
-            System.out.println("Please enter an actual valid String.");
+            System.out.println("Please enter a valid letter.");
             sc.next();
-            return getUserString();
+            return getUserLetter();
         }
     }
-
 }
