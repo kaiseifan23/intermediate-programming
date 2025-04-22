@@ -113,6 +113,7 @@ public class LifeGame implements GameWriteable {
                     JOptionPane.showMessageDialog(frame, "You Died At: " + Age);
                     final_score = String.valueOf((int) Networth);
                     gameOver = true;
+                    frame.dispose();
                     return;
                 } else {
                     Random random = new Random();
@@ -203,13 +204,16 @@ public class LifeGame implements GameWriteable {
     public void play() {
         playGame();
 
-        while (!isGameOver()) {
+        while(!gameOver){
             try {
-                Thread.sleep(100); // wait a bit, don't lock CPU
+                Thread.sleep(100);
             } catch (InterruptedException e) {
-                e.printStackTrace();
+                throw new RuntimeException(e);
             }
+
         }
+
+
     }
 
     @Override

@@ -118,7 +118,6 @@ public class WordGuesser extends JFrame {
             return input.toLowerCase();
         } else {
             System.out.println("Please enter a valid letter.");
-            sc.next();
             return getUserLetter();
         }
     }

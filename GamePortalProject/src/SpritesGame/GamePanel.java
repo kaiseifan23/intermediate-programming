@@ -30,7 +30,7 @@ public class GamePanel extends JPanel {
     private boolean gameOver = false;
     private int boxTimer = 0;
     private int count = 0;
-    private int boxDelay = 180;
+    private int boxDelay = 300;
     Random r = new Random();
 
 
@@ -145,10 +145,11 @@ public class GamePanel extends JPanel {
         if (count % 720 == 0){
             boxDelay -= 30;
         }
-
-
-        if (xDelta == x_coordinate || yDelta == y_coordinate) {
+        if (Math.abs(xDelta - x_coordinate) < 10 && Math.abs(yDelta - y_coordinate) < 10) {
+            x_coordinate = (int) xDelta;
+            y_coordinate = (int) yDelta;
             gameOver = true;
+            repaint();
         }
 
 
@@ -159,17 +160,18 @@ public class GamePanel extends JPanel {
             super.paintComponent(g);
             g.drawImage(animations[playerAction][aniIndex], (int) xDelta,(int) yDelta, 256,160, null);
 
-            g.setColor(Color.RED);
-            g.fillRect(x_coordinate, y_coordinate, width, height);
+                g.setColor(Color.RED);
+                g.fillRect(x_coordinate, y_coordinate, width, height);
 
+                g.setColor(Color.BLACK);
+                g.setFont(new Font("Arial", Font.BOLD, 24));
+                g.drawString("Score: " + (int) totalDistance, 20, 30);
 
-            g.setColor(Color.BLACK);
-            g.setFont(new Font("Arial", Font.BOLD, 24));
-            g.drawString("Score: " + (int) totalDistance, 20, 30);
-
-            if (gameOver) {
-                g.setFont(new Font("Arial", Font.BOLD, 60));
-                g.drawString("Game Over", getWidth() / 2 - 150, getHeight() / 2);
+                if (gameOver) {
+                    g.setFont(new Font("Arial", Font.BOLD, 60));
+                    g.drawString("Game Over", getWidth() / 2 - 150, getHeight() / 2);
+                    g.setFont(new Font("Arial", Font.PLAIN, 12));
+                    g.drawString("It hit you! P.S: It was so fast that you couldn't see.", getWidth()/2 -120, getHeight()/2 + 30);
             }
 
         }
