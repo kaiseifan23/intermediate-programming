@@ -12,7 +12,7 @@ import PencilKit
 struct MainPanel: View{
     @State var needsToBeCleared = false
     var body: some View{
-        ZStack(alignment: .topTrailing){
+        ZStack(alignment: .bottom){
             DrawingView(needsToBeCleared: $needsToBeCleared)
             VStack{
                 Button(action: {
@@ -27,7 +27,7 @@ struct MainPanel: View{
                 Spacer()
             }
         }
-        .edgesIgnoringSafeArea(.all)
+        .edgesIgnoringSafeArea([.top])
     }
 }
 #Preview{

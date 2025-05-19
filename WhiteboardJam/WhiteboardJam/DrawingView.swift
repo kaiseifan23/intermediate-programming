@@ -5,6 +5,7 @@
 //  Created by Kai Seifan on 5/18/25.
 //
 
+import Foundation
 import SwiftUI
 import PencilKit
 import UIKit
@@ -12,11 +13,13 @@ import UIKit
 struct DrawingView: UIViewRepresentable{
     @Binding var needsToBeCleared: Bool
     
-    func makeUIView(context: Context) -> PKCanvasView {
+    typealias UIViewType = PKCanvasView
+    
+    func makeUIView(context: UIViewRepresentableContext<DrawingView>) -> PKCanvasView {
         let canvasView = PKCanvasView()
         let toolPicker = PKToolPicker()
         
-        canvasView.drawingPolicy = PKCanvasView.DrawingPolicy.anyInput
+        canvasView.drawingPolicy = .anyInput
         toolPicker.setVisible(true, forFirstResponder: canvasView)
         toolPicker.addObserver(canvasView)
         canvasView.becomeFirstResponder()
