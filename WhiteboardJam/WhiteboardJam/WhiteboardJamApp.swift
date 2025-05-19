@@ -11,7 +11,8 @@ import SwiftUI
 struct WhiteboardJamApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            MainPanel()
+            
             
         }
     }
