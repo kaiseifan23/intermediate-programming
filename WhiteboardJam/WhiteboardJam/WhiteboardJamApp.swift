@@ -13,7 +13,6 @@ struct WhiteboardJamApp: App {
         WindowGroup {
             MainPanel()
             
-            
         }
     }
 }
